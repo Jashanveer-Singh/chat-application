@@ -3,7 +3,6 @@
 #include "tls.h"
 #include "handshake.h"
 #include "util.h"
-#include <stdexcept>
 #include <iostream>
 
 using std::string_literals::operator""s;

@@ -76,7 +76,7 @@ public:
 // CERTIFICATE handshake message
 class TLSCertificate {
 public:
-
+	std::vector<uint8_t> certBytes;
 	void appendBytes(std::vector<uint8_t>&) const ;
 	void fromBytes(const std::vector<uint8_t>&) ;
 };

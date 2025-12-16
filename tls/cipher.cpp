@@ -1,7 +1,6 @@
 #include "pch.h"
 
 #include "cipher.h"
-#include <stdexcept>
 #include <iostream>
 
 AEADCipher::AEADCipher(TLSCipherSuite suite,

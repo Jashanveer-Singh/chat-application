@@ -6,7 +6,7 @@
 #include "certificate.h"
 #include <cstring>
 #include <random>
-#include <algorithm>
+#include <iostream>
 
 // ============================================================================
 // Message Serialization/Deserialization (Already implemented above)
@@ -499,9 +499,14 @@ void HandshakeHandler::sendCertificate() {
 	try {
 		CertificateHandler* serverCert = CertificateHandler::LoadCertificateFromPEM("server.pem");
 		if (serverCert && serverCert->IsValid()) {
-			const auto& certBytes = serverCert->GetCertificateBytes();
+			std::cerr << "certificate is loaded\n";
+			cert.certBytes = serverCert->GetCertificateBytes();
 			// In real implementation, would serialize certificate properly
 			delete serverCert;
+		}
+		else {
+		std::cerr << "Failed to load server certificate." << std::endl;
+
 		}
 	} catch (...) {
 		// Fallback: send empty certificate
